@@ -1,0 +1,333 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.landing-page {
+    background-image: url('https://i.postimg.cc/QHXgDzSQ/background.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    padding: 20px 50px;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.5);
+    background-blend-mode: darken;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+    transition: transform 0.3s ease-in-out;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    color: #ff6f00;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 17px;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 5px;
+    transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #ff6f00;
+}
+
+.navbar ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: #ff6f00;
+    transition: width 0.3s ease-in-out;
+}
+
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 5px;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    padding: 5px 15px;
+    color: #ffffff;
+    outline: none;
+    font-size: 14px;
+    width: 0;
+    transition: width 0.4s ease-in-out;
+}
+
+.search-bar:hover input,
+.search-bar input:focus {
+    width: 150px;
+}
+
+.search-bar button {
+    background: #ff6f00;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.search-bar button:hover {
+    background: #e56300;
+}
+
+.main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 120px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.course-info {
+    max-width: 50%;
+    margin-top: 100px;
+}
+
+.course-info h1 {
+    font-size: 60px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    font-family: 'Georgia', serif;
+}
+
+.highlight-orange {
+    color: #ff6f00;
+}
+
+.course-info p {
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #ccc;
+    max-width: 80%;
+}
+
+.join-btn {
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background-image: linear-gradient(to right, #ff6f00, #ff8f00);
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+    transition: all 0.4s ease;
+}
+
+.join-btn:hover {
+    background-image: linear-gradient(to right, #ff8f00, #ff6f00);
+    box-shadow: 0 6px 20px rgba(255, 111, 0, 0.6);
+    transform: translateY(-3px) scale(1.05);
+}
+
+.login-card {
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    width: 300px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+}
+
+.login-header-btn {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: default;
+}
+
+.login-form {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.login-btn {
+    width: 100%;
+    color: #ffffff;
+    border: none;
+    padding: 12px 0;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    background-image: linear-gradient(to right, #ff6f00, #ff8f00);
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
+    transition: all 0.4s ease;
+}
+
+.login-btn:hover {
+    background-image: linear-gradient(to right, #ff8f00, #ff6f00);
+    box-shadow: 0 6px 20px rgba(255, 111, 0, 0.6);
+    transform: translateY(-3px) scale(1.02);
+}
+
+.signup-text {
+    text-align: center;
+    font-size: 16px;
+    padding-bottom: 20px;
+}
+
+.signup-link {
+    color: #ff6f00;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+
+.social-login {
+    border-top: 1px solid #1c1c1c;
+    text-align: center;
+    padding: 20px 30px;
+}
+
+.social-login p {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    margin: 0 8px;
+    transition: color 0.3s;
+}
+
+.social-icons ion-icon {
+    font-size: 24px;
+    vertical-align: middle;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover ion-icon {
+    color: #ff6f00;
+    transform: scale(1.2);
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 10px 0;
+    color: #ffffff;
+    outline: none;
+    font-size: 18px;
+    transition: border-bottom-color 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-bottom-color: #ff6f00;
+}
+
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label,
+.input-group textarea:focus + label,
+.input-group textarea:valid + label {
+    top: -20px;
+    font-size: 13px;
+    color: #ff6f00;
+}
